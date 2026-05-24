@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelmira Learning - Flashcards Interactivas</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans para un look premium y moderno -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Estilos personalizados para la animación 3D de volteo de las tarjetas */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Sutiles sombras e interacciones */
+    .card-transition {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 min-h-screen text-slate-800 antialiased flex flex-col justify-between">
+
+  <!-- Encabezado y Metadatos del Alumno -->
+  <header class="w-full bg-white/75 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="2 2 20 20" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 tracking-tight">Zelmira Learning</h1>
+          <p class="text-xs text-slate-500 font-medium">Innovación Pedagógica con IA</p>
+        </div>
+      </div>
+      
+      <!-- Datos Personales en formato tarjeta minimalista -->
+      <div class="flex flex-col sm:items-end text-center sm:text-right">
+        <span class="text-xs font-semibold text-indigo-600 tracking-wider uppercase">Proyecto Educativo</span>
+        <span class="text-sm font-bold text-slate-800">Omar Velasco Oria</span>
+        <span class="text-xs text-slate-500">Tecnología e innovación en educación (Gpo 10)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-grow">
+    
+    <!-- Sección de Pregunta Detonante (Principal) -->
+    <section class="bg-white rounded-3xl border border-indigo-100 shadow-xl shadow-indigo-100/30 p-6 md:p-8 mb-12">
+      <div class="flex flex-col md:flex-row gap-6 items-start">
+        <div class="p-4 bg-indigo-50 rounded-2xl text-indigo-600 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="space-y-4">
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 leading-snug">
+            ¿Para qué sirve y qué utilidad tendría en las aulas de México?
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+            Actualmente, hay muchos alumnos que requieren atención específica para intervenirlos educativamente, pues si bien apenas estamos entendiendo un poco más acerca de algunas condiciones como el TDAH, siempre han existido. 
+          </p>
+          <p class="text-slate-600 leading-relaxed text-base md:text-lg font-medium border-l-4 border-indigo-500 pl-4 bg-indigo-50/40 py-2 rounded-r-xl">
+            <strong class="text-indigo-900">Zelmira Learning</strong> sirve como una plataforma de inteligencia artificial pedagógica que transforma cualquier material educativo teórico en versiones adaptadas a distintos perfiles cognitivos en tan solo un minuto. En el contexto de las aulas de México, su utilidad sería revolucionaria para la personalización de la enseñanza, ya que permitiría atender de manera inmediata y sin duplicar la carga laboral de los docentes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de progreso e instrucciones de las Flashcards -->
+    <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+      <div>
+        <h3 class="text-lg font-bold text-slate-900">Actividad Módulo 3</h3>
+        <p class="text-sm text-slate-500">Haz clic en cada tarjeta para descubrir la información detallada.</p>
+      </div>
+      <!-- Indicador visual de progreso -->
+      <div class="flex items-center gap-4 bg-white px-4 py-2 rounded-full border border-slate-100 shadow-sm">
+        <span class="text-xs font-semibold text-slate-500">Progreso de lectura:</span>
+        <div class="w-24 bg-slate-100 rounded-full h-2.5 overflow-hidden">
+          <div id="progress-bar" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-indigo-600">0/5</span>
+        <button onclick="resetAllCards()" class="text-xs text-slate-400 hover:text-indigo-600 transition-colors font-medium">Reiniciar</button>
+      </div>
+    </div>
+
+    <!-- Rejilla de Flashcards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- TARJETA 1: ¿Qué es? -->
+      <div class="perspective-1000 h-[380px] cursor-pointer group" onclick="flipCard(this, 1)">
+        <div class="relative w-full h-full transform-style-3d card-transition shadow-md rounded-2xl" id="card-1">
+          <!-- Frente -->
+          <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between border border-slate-100 backface-hidden group-hover:shadow-lg transition-shadow">
+            <div class="space-y-4">
+              <span class="px-3 py-1 bg-teal-50 text-teal-700 text-xs font-bold rounded-full uppercase tracking-wider">Concepto Principal</span>
+              <h4 class="text-xl font-bold text-slate-800 pt-2">¿Qué producto o servicio ofrece Zelmira Learning?</h4>
+            </div>
+            <div class="flex justify-between items-center text-slate-400 group-hover:text-indigo-600 transition-colors">
+              <span class="text-xs font-semibold">Toca para descubrir</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </div>
+          </div>
+          <!-- Reverso -->
+          <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden border border-slate-800">
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 bg-teal-500/10 text-teal-400 text-xs font-semibold rounded-full uppercase tracking-wider">¿Qué es?</span>
+                <span class="text-xs text-slate-400 font-mono">01 / 05</span>
+              </div>
+              <h5 class="text-lg font-bold text-white">Nombre: <span class="text-teal-400">Zelmira Learning</span></h5>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Es una plataforma web basada en Inteligencia Artificial (IA) con criterios pedagógicos validados, diseñada para crear adecuaciones de materiales escolares en segundos.
+              </p>
+            </div>
+            <div class="text-right text-xs text-slate-400">
+              Toca para volver a voltear
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA 2: ¿A quién está dirigido? -->
+      <div class="perspective-1000 h-[380px] cursor-pointer group" onclick="flipCard(this, 2)">
+        <div class="relative w-full h-full transform-style-3d card-transition shadow-md rounded-2xl" id="card-2">
+          <!-- Frente -->
+          <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between border border-slate-100 group-hover:shadow-lg transition-shadow backface-hidden">
+            <div class="space-y-4">
+              <span class="px-3 py-1 bg-purple-50 text-purple-700 text-xs font-bold rounded-full uppercase tracking-wider">Audiencia Objetivo</span>
+              <h4 class="text-xl font-bold text-slate-800 pt-2">¿A quién está dirigido principalmente?</h4>
+            </div>
+            <div class="flex justify-between items-center text-slate-400 group-hover:text-indigo-600 transition-colors">
+              <span class="text-xs font-semibold">Toca para descubrir</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </div>
+          </div>
+          <!-- Reverso -->
+          <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden border border-slate-800">
+            <div class="space-y-4 overflow-y-auto">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 bg-purple-500/10 text-purple-400 text-xs font-semibold rounded-full uppercase tracking-wider">Público objetivo</span>
+                <span class="text-xs text-slate-400 font-mono">02 / 05</span>
+              </div>
+              <ul class="space-y-2.5 text-slate-300 text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400 mt-1">✦</span>
+                  <span><strong>Docentes de aula</strong> tradicionales.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400 mt-1">✦</span>
+                  <span><strong>Psicopedagogos</strong> y profesionales de la salud/educación.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400 mt-1">✦</span>
+                  <span><strong>Docentes de educación especial</strong> (USAER, CAM).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400 mt-1">✦</span>
+                  <span><strong>Equipos directivos</strong> e instituciones educativas integrales.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-400 mt-1">✦</span>
+                  <span><strong>Familias</strong> que acompañan el aprendizaje en casa.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="text-right text-xs text-slate-400 pt-2">
+              Toca para volver a voltear
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA 3: Cómo funciona -->
+      <div class="perspective-1000 h-[380px] cursor-pointer group" onclick="flipCard(this, 3)">
+        <div class="relative w-full h-full transform-style-3d card-transition shadow-md rounded-2xl" id="card-3">
+          <!-- Frente -->
+          <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between border border-slate-100 group-hover:shadow-lg transition-shadow backface-hidden">
+            <div class="space-y-4">
+              <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full uppercase tracking-wider">Funcionamiento</span>
+              <h4 class="text-xl font-bold text-slate-800 pt-2">¿Cómo funciona el proceso de adecuación? (3 Pasos)</h4>
+            </div>
+            <div class="flex justify-between items-center text-slate-400 group-hover:text-indigo-600 transition-colors">
+              <span class="text-xs font-semibold">Toca para descubrir</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </div>
+          </div>
+          <!-- Reverso -->
+          <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden border border-slate-800">
+            <div class="space-y-3.5 overflow-y-auto">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 bg-blue-500/10 text-blue-400 text-xs font-semibold rounded-full uppercase tracking-wider">3 Pasos</span>
+                <span class="text-xs text-slate-400 font-mono">03 / 05</span>
+              </div>
+              <ol class="space-y-3 text-sm">
+                <li class="bg-slate-800/50 p-2 rounded-xl border border-slate-700/50">
+                  <strong class="text-blue-400 text-xs block">PASO 1</strong>
+                  <span class="text-slate-300"><strong>Subir el material:</strong> Recibe archivos en PDF, Word, imágenes o texto plano (ej: lecturas).</span>
+                </li>
+                <li class="bg-slate-800/50 p-2 rounded-xl border border-slate-700/50">
+                  <strong class="text-blue-400 text-xs block">PASO 2</strong>
+                  <span class="text-slate-300"><strong>Elegir la adecuación:</strong> Accesibilidad, Adecuación poco significativa, Significativa o Muy significativa.</span>
+                </li>
+                <li class="bg-slate-800/50 p-2 rounded-xl border border-slate-700/50">
+                  <strong class="text-blue-400 text-xs block">PASO 3</strong>
+                  <span class="text-slate-300"><strong>Transformación y descarga:</strong> La IA procesa todo en 1 minuto para generar un archivo editable.</span>
+                </li>
+              </ol>
+            </div>
+            <div class="text-right text-xs text-slate-400 pt-1">
+              Toca para volver a voltear
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA 4: Beneficios principales -->
+      <div class="perspective-1000 h-[380px] cursor-pointer group" onclick="flipCard(this, 4)">
+        <div class="relative w-full h-full transform-style-3d card-transition shadow-md rounded-2xl" id="card-4">
+          <!-- Frente -->
+          <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between border border-slate-100 group-hover:shadow-lg transition-shadow backface-hidden">
+            <div class="space-y-4">
+              <span class="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-full uppercase tracking-wider">Ventajas Clave</span>
+              <h4 class="text-xl font-bold text-slate-800 pt-2">¿Cuáles son los principales beneficios pedagógicos?</h4>
+            </div>
+            <div class="flex justify-between items-center text-slate-400 group-hover:text-indigo-600 transition-colors">
+              <span class="text-xs font-semibold">Toca para descubrir</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </div>
+          </div>
+          <!-- Reverso -->
+          <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden border border-slate-800">
+            <div class="space-y-4 overflow-y-auto">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-semibold rounded-full uppercase tracking-wider">Beneficios</span>
+                <span class="text-xs text-slate-400 font-mono">04 / 05</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300">
+                <li class="border-b border-slate-800 pb-2">
+                  <strong class="text-amber-400 text-xs block">⚡ AHORRO DE TIEMPO</strong>
+                  <span>Convierte procesos manuales que toman horas en tareas automáticas de apenas 60 segundos.</span>
+                </li>
+                <li class="border-b border-slate-800 pb-2">
+                  <strong class="text-amber-400 text-xs block">🎓 PEDAGOGÍA EXPERTA</strong>
+                  <span>Entrenada por especialistas; mantiene el contenido curricular original adaptado a coherencia accesible.</span>
+                </li>
+                <li>
+                  <strong class="text-amber-400 text-xs block">🧘 REDUCCIÓN DE ESTRÉS</strong>
+                  <span>Evita la sobrecarga de diseñar de manera individualizada en aulas mexicanas con más de 30 estudiantes.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="text-right text-xs text-slate-400 pt-2">
+              Toca para volver a voltear
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA 5: Planes ofrecidos -->
+      <div class="perspective-1000 h-[380px] cursor-pointer group" onclick="flipCard(this, 5)">
+        <div class="relative w-full h-full transform-style-3d card-transition shadow-md rounded-2xl" id="card-5">
+          <!-- Frente -->
+          <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between border border-slate-100 group-hover:shadow-lg transition-shadow backface-hidden">
+            <div class="space-y-4">
+              <span class="px-3 py-1 bg-rose-50 text-rose-700 text-xs font-bold rounded-full uppercase tracking-wider">Modelos y Planes</span>
+              <h4 class="text-xl font-bold text-slate-800 pt-2">¿Qué tipo de planes y licencias ofrece la plataforma?</h4>
+            </div>
+            <div class="flex justify-between items-center text-slate-400 group-hover:text-indigo-600 transition-colors">
+              <span class="text-xs font-semibold">Toca para descubrir</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </div>
+          </div>
+          <!-- Reverso -->
+          <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden border border-slate-800">
+            <div class="space-y-3.5 overflow-y-auto">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 bg-rose-500/10 text-rose-400 text-xs font-semibold rounded-full uppercase tracking-wider">Planes</span>
+                <span class="text-xs text-slate-400 font-mono">05 / 05</span>
+              </div>
+              <ul class="space-y-3 text-slate-300 text-sm">
+                <li class="bg-slate-800/40 p-2.5 rounded-xl border border-slate-800">
+                  <strong class="text-rose-400 block text-xs">PLAN MENSUAL</strong>
+                  <span>Acceso ilimitado a adaptaciones, descargas y soporte especializado.</span>
+                </li>
+                <li class="bg-slate-800/40 p-2.5 rounded-xl border border-slate-800">
+                  <strong class="text-rose-400 block text-xs">PLAN ANUAL</strong>
+                  <span>Descuento especial por permanencia y uso continuo en el ciclo escolar.</span>
+                </li>
+                <li class="bg-slate-800/40 p-2.5 rounded-xl border border-slate-800">
+                  <strong class="text-rose-400 block text-xs">INSTITUCIONES (Escuelas y Equipos)</strong>
+                  <span>Licencias múltiples, capacitaciones incluidas, soporte pedagógico personalizado y reportes.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="text-right text-xs text-slate-400 pt-2">
+              Toca para volver a voltear
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta CTA: Visitar Sitio Oficial -->
+      <div class="h-[380px] bg-gradient-to-br from-indigo-900 to-indigo-950 rounded-2xl p-8 flex flex-col justify-between text-white border border-indigo-950 shadow-xl relative overflow-hidden group">
+        <!-- Esferas de decoración abstractas en el fondo -->
+        <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+        <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+        
+        <div class="space-y-4 z-10">
+          <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold rounded-full uppercase tracking-wider">Sitio Oficial</span>
+          <h4 class="text-2xl font-black leading-tight pt-2">Explora la herramienta en tiempo real</h4>
+          <p class="text-indigo-200 text-sm leading-relaxed">
+            Visita la página oficial para descubrir de forma práctica las herramientas de adecuación curricular impulsadas con Inteligencia Artificial.
+          </p>
+        </div>
+        
+        <div class="z-10">
+          <a href="https://zelmiralearning.com/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 font-bold rounded-xl shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <span>Ir a Zelmira Learning</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer general -->
+  <footer class="bg-white border-t border-slate-100 py-6 mt-16">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left text-xs text-slate-500 font-medium">
+      <div>
+        © 2026 Omar Velasco Oria.
+      </div>
+      <div>
+        Materia: <span class="text-indigo-600 font-bold">Tecnología e innovación en educación (Gpo 10)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set interactivo para llevar el progreso de lectura de las tarjetas.
+    const flippedCardsSet = new Set();
+    const totalCardsCount = 5;
+
+    /**
+     * Voltea la tarjeta seleccionada mediante animación 3D de Tailwind.
+     * @param {HTMLElement} containerEl - El elemento padre contenedor de la tarjeta interactiva.
+     * @param {number} cardNumber - ID o número de la tarjeta.
+     */
+    function flipCard(containerEl, cardNumber) {
+      const cardInner = containerEl.querySelector('#card-' + cardNumber);
+      if (cardInner) {
+        // Alternamos la clase CSS de volteo 3D
+        if (cardInner.classList.contains('rotate-y-180')) {
+          cardInner.classList.remove('rotate-y-180');
+        } else {
+          cardInner.classList.add('rotate-y-180');
+          // Al voltear para leer la información, registramos que ha sido vista
+          flippedCardsSet.add(cardNumber);
+          updateProgress();
+        }
+      }
+    }
+
+    /**
+     * Actualiza la barra e indicador de progreso interactivo.
+     */
+    function updateProgress() {
+      const progressCount = flippedCardsSet.size;
+      const progressPercent = (progressCount / totalCardsCount) * 100;
+      
+      const progressBar = document.getElementById('progress-bar');
+      const progressText = document.getElementById('progress-text');
+      
+      if (progressBar && progressText) {
+        progressBar.style.width = progressPercent + '%';
+        progressText.innerText = progressCount + '/' + totalCardsCount;
+      }
+    }
+
+    /**
+     * Regresa todas las tarjetas a su posición original (Frente) y resetea el progreso.
+     */
+    function resetAllCards() {
+      for (let i = 1; i <= totalCardsCount; i++) {
+        const cardInner = document.getElementById('card-' + i);
+        if (cardInner && cardInner.classList.contains('rotate-y-180')) {
+          cardInner.classList.remove('rotate-y-180');
+        }
+      }
+      flippedCardsSet.clear();
+      updateProgress();
+    }
+  </script>
+</body>
+</html>
